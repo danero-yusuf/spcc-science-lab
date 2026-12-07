@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SPCC Science Lab | Inventory</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" type="image/png" href="images/favicon.png">
+  <script src="js/app.js" defer></script>
+  <style>.school-logo{width:48px;height:48px;object-fit:contain;flex:none}.brand{display:flex;align-items:center;gap:12px}</style>
+</head>
+<body>
+<header>
+  <div class="brand"><img src="images/spcc.png"  class="school-logo"><div><h1>System Plus Computer College Science Laboratory</h1><small>INVENTORY MANAGEMENT SYSTEM</small></div></div>
+  <div class="beta">PROTOTYPE</div>
+</header>
+<main>
+  <section class="intro"><div><div class="eyebrow">Laboratory storage overview</div><h2>Equipment &amp; Supplies</h2><p>A simple, organized view of the science laboratory inventory of SPCC caloocan.</p></div><button class="btn primary" id="addBtn">＋ Add inventory item</button></section>
+  <section class="stats" aria-label="Inventory summary">
+    <div class="stat"><span>Total item records</span><strong id="total">0</strong></div>
+    <div class="stat"><span><i class="dot"></i>Available</span><strong id="available">0</strong></div>
+    <div class="stat"><span>Damaged</span><strong id="damaged">0</strong></div>
+    <div class="stat"><span>Expired</span><strong id="expired">0</strong></div>
+    <div class="stat"><span>Missing</span><strong id="missing">0</strong></div>
+  </section>
+  <section class="toolbar">
+    <div class="search"><input id="search" type="search" placeholder="Search equipment or supplies inside the inventory..." aria-label="Search inventory"></div>
+    <select id="categoryFilter" aria-label="Filter by shelf"><option value="All">All shelves</option><option>Glassware</option><option>Laboratory Equipment</option><option>Safety Supplies</option><option>Laboratory Supplies</option></select>
+    <select id="statusFilter" aria-label="Filter by condition"><option value="All">All conditions</option><option>Available</option><option>Damaged</option><option>Expired</option><option>Missing</option></select>
+  </section>
+  <div id="shelves"></div>
+  <div class="note"><strong>note:</strong> This is a prototype that stores changes in browser's local storage. This is a demonstration and is still in the works of group 4.</div>
+</main>
+<footer>Systems Plus Computer College – Caloocan · Web-Based Science Laboratory Inventory Management System</footer>
+<dialog id="itemDialog">
+  <form id="itemForm">
+    <div class="modal-head"><h3 id="dialogTitle">Add inventory item</h3></div>
+    <div class="modal-body">
+      <div class="field full"><label for="name">Item name</label><input id="name" required maxlength="60" placeholder="e.g. Beaker"></div>
+      <div class="field"><label for="category">Shelf category</label><select id="category"><option>Glassware</option><option>Laboratory Equipment</option><option>Safety Supplies</option><option>Laboratory Supplies</option></select></div>
+      <div class="field"><label for="emoji">Shelf symbol</label><select id="emoji"><option>🧪</option><option>🥼</option><option>🔬</option><option>⚖️</option><option>🌡️</option><option>🧫</option><option>🧤</option><option>🥽</option><option>🧴</option><option>📏</option><option>🧹</option><option>🧻</option></select></div>
+      <div class="field"><label for="quantity">Quantity</label><input id="quantity" type="number" min="0" max="99999" value="1" required></div>
+      <div class="field"><label for="unit">Unit</label><select id="unit"><option>pcs</option><option>sets</option><option>bottles</option><option>boxes</option><option>packs</option><option>pairs</option></select></div>
+      <div class="field full"><label for="status">Condition / availability</label><select id="status"><option>Available</option><option>Damaged</option><option>Expired</option><option>Missing</option></select></div>
+      <div class="field full"><label for="description">Short description (optional)</label><input id="description" maxlength="100" placeholder="e.g. 250 mL glass beaker"></div>
+    </div>
+    <div class="modal-actions"><button type="button" class="btn subtle" id="cancelBtn">Cancel</button><button class="btn primary" type="submit">Save item</button></div>
+  </form>
+</dialog>
+</body>
+</html>
